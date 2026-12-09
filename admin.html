@@ -344,7 +344,7 @@ async function loadRepo(){
       const item = { dir, files, idx, readme, title:'', en:'', desc:'', size: idx ? idx.size : 0 };
       if(readme){
         try{
-          const r = await fetchT(`https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/${dir}/README.md`, { cache:'no-cache' }, 9000);
+          const r = await fetchT(`https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/${dir}/README.md?t=${Date.now()}`, { cache:'no-store' }, 9000);
           if(r.ok) parseReadme(await r.text(), item);
         }catch(e){ item.desc = ''; }
       }
@@ -353,7 +353,7 @@ async function loadRepo(){
     list.sort((a,b) => a.dir.localeCompare(b.dir));
     // 仓库里的 links.json 作为默认试玩链接表（本机改动优先）
     try{
-      const r = await fetchT(`https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/links.json`, { cache:'no-cache' }, 6000);
+      const r = await fetchT(`https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/links.json?t=${Date.now()}`, { cache:'no-store' }, 6000);
       if(r.ok){
         const j = await r.json();
         for(const k in j){ if(!LINKS[k] && typeof j[k] === 'string') LINKS[k] = j[k]; }
