@@ -13,6 +13,7 @@
 | [`slip/`](slip/) | 暗渡 · SLIP | 守卫的光锥会被柱子挡住，影子就是路 | 鼠标 + 冲刺 |
 | [`snakeroyale/`](snakeroyale/) | 贪吃蛇大战 · SNAKE ROYALE | 身体就是武器，八条电脑蛇抢食互杀 | 鼠标 + 加速 |
 | [`refract/`](refract/) | 折光 · REFRACT | 转镜子把光折进接收器，分光镜能把一束劈成两束 | 拖动镜子 |
+| [`crossy/`](crossy/) | 横穿 · CROSSWALK | 小鸡无限过马路：躲车流、踩木头过河，走多远算多远 | 轻点 / 方向键 / 滑动 |
 
 每个目录里的 `README.md` 写了那款游戏的机制、参数表和调参位置。
 
