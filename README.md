@@ -16,6 +16,12 @@
 
 每个目录里的 `README.md` 写了那款游戏的机制、参数表和调参位置。
 
+## 管理台
+
+`admin.html` 是这套库的管理页面：读远端目录、按 README 自动列出每个游戏、检查 `index.html` / `README.md` 是否齐全、显示在线试玩链接（来自 `links.json`），也能填表直接登记新游戏。双击 `admin.html` 或在线上打开都行。
+
+在线版：https://4mpr0g6yb6ayk.doubao.link/app/app_17knbvjsp4e
+
 ## 约定
 
 - 新游戏一律进本库，独立目录，目录名用英文短名。
