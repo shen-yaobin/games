@@ -14,6 +14,7 @@
 | [`snakeroyale/`](snakeroyale/) | 贪吃蛇大战 · SNAKE ROYALE | 身体就是武器，八条电脑蛇抢食互杀 | 鼠标 + 加速 |
 | [`refract/`](refract/) | 折光 · REFRACT | 转镜子把光折进接收器，分光镜能把一束劈成两束 | 拖动镜子 |
 | [`crossy/`](crossy/) | 横穿 · CROSSWALK | 小鸡无限过马路：躲车流、踩木头过河，走多远算多远 | 轻点 / 方向键 / 滑动 |
+| [`rooftop-mail/`](rooftop-mail/) | 屋顶送信 | 黄昏小镇的邮差在屋顶间一格一跳，把信送进亮灯的窗户（多文件，需在该目录执行 `python3 -m http.server`，不要双击） | 方向键 / WASD / 手柄 / 触屏 |
 
 每个目录里的 `README.md` 写了那款游戏的机制、参数表和调参位置。
 

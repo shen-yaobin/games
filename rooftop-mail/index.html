@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#243246" />
+  <title>屋顶送信</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='8' width='24' height='16' rx='2' fill='%23c47a45'/%3E%3Cpath d='M4 10l12 8 12-8' fill='none' stroke='%23f3ead8' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="view"></canvas>
+    <section id="title">
+      <h1 class="logo"><span>屋顶</span><span>送信</span></h1>
+      <div class="help">
+        <button id="start" class="start" type="button">开始送信</button>
+        <div>方向键、W A S D，或手柄十字键 / 左摇杆轻推一下。一按只跳一格。</div>
+        <div>触屏点按或滑动。相邻屋顶差不多高才能跳，空处和差太多的地方会掉下去。</div>
+        <div>烟囱要绕开。晾衣绳晃开再跳。鸽子靠近会飞起来。松动的瓦片不能久站。</div>
+        <p id="gl-note" class="fine" hidden></p>
+      </div>
+    </section>
+    <div id="hud" hidden>
+      <div id="stage-label"></div>
+      <div id="banner"></div>
+      <button id="pause-btn" type="button">暂停</button>
+    </div>
+    <section id="paused" class="panel" hidden>
+      <div class="card">
+        <h2>暂停</h2>
+        <p>方向键、W A S D，或滑动。一按一格，按住不会连跳。</p>
+        <div class="row">
+          <button id="resume" type="button">继续</button>
+          <button id="back-title" type="button">回标题</button>
+        </div>
+      </div>
+    </section>
+    <section id="result" class="panel" hidden>
+      <div class="card">
+        <h2 id="result-title">掉下去了</h2>
+        <p id="result-text"></p>
+        <div class="row">
+          <button id="again" type="button">再送这一段</button>
+          <button id="again-all" type="button">从头再来</button>
+        </div>
+      </div>
+    </section>
+    <div id="debug" hidden>
+      <button type="button" data-jump="1">1</button>
+      <button type="button" data-jump="2">2</button>
+      <button type="button" data-jump="3">3</button>
+      <button type="button" data-jump="4">4</button>
+      <button type="button" data-jump="5">5</button>
+      <button type="button" data-jump="6">6</button>
+      <button type="button" data-jump="7">7</button>
+      <button type="button" data-jump="8">8</button>
+      <button type="button" data-jump="9">9</button>
+      <button type="button" data-jump="10">10</button>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
