@@ -1,0 +1,8 @@
+{
+  "name": "rooftop-mail",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
