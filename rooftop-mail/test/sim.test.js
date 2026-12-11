@@ -28,9 +28,10 @@ describe('一按一格', () => {
   it('跳一下只移动一格，空中再按不会连跳', () => {
     const state = createRun({ stage: 0 });
     const startR = state.player.r;
+    const startC = state.player.c;
     step(state, 16, ['forward']);
     assert.equal(state.player.r, startR + 1);
-    assert.equal(state.player.c, 0);
+    assert.equal(state.player.c, startC);
     assert.ok(state.player.hop);
     step(state, 16, ['forward']);
     assert.equal(state.player.r, startR + 1);
@@ -38,29 +39,30 @@ describe('一按一格', () => {
     step(state, HOP_MS, []);
     assert.equal(state.player.hop, null);
     step(state, 16, ['right']);
-    assert.equal(state.player.c, 1);
+    assert.equal(state.player.c, startC + 1);
     assert.equal(state.player.r, startR + 1);
   });
 
   it('第二跳要等这一跳结束', () => {
     const state = createRun({ stage: 0 });
+    const startC = state.player.c;
     step(state, HOP_MS, ['forward']);
     assert.equal(state.player.hop, null);
     assert.equal(state.player.r, 1);
     step(state, HOP_MS, ['right']);
-    assert.equal(state.player.c, 1);
+    assert.equal(state.player.c, startC + 1);
     assert.equal(state.player.r, 1);
   });
 });
 
 describe('障碍', () => {
   it('跳向烟囱留在原地', () => {
-    const state = createRun({ stage: 1 });
-    play(state, ['forward', 'right', 'right', 'forward']);
+    const state = createRun({ stage: 2 });
+    play(state, ['forward', 'forward', 'forward', 'forward', 'forward', 'forward']);
     assert.equal(cellAt(state).kind, 'roof');
     const c = state.player.c;
     const r = state.player.r;
-    const res = tryHop(state, 'left');
+    const res = tryHop(state, 'forward');
     assert.equal(res.ok, false);
     assert.equal(res.reason, 'chimney');
     assert.equal(state.player.c, c);
@@ -69,22 +71,21 @@ describe('障碍', () => {
   });
 
   it('晾衣绳挡住时跳上去会掉，躲开就能过', () => {
-    const state = createRun({ stage: 2 });
-    play(state, ['right', 'forward', 'right', 'forward', 'forward']);
-    assert.equal(cellAt(state).kind, 'line');
-    step(state, 400, []);
+    const state = createRun({ stage: 1 });
+    play(state, ['forward', 'forward', 'forward', 'forward', 'forward', 'forward']);
+    step(state, HOP_MS, ['forward']);
     assert.equal(state.phase, 'fail');
     assert.equal(state.failReason, 'line');
 
-    const safe = createRun({ stage: 2 });
-    play(safe, LEVELS[2].solution);
+    const safe = createRun({ stage: 1 });
+    play(safe, LEVELS[1].solution);
     assert.equal(safe.phase, 'deliver');
   });
 
   it('靠近鸽子会飞起来，撞上就掉；等它飞过去再走', () => {
     const rushed = createRun({ stage: 3 });
-    play(rushed, ['forward', 'forward']);
-    step(rushed, 500, []);
+    play(rushed, ['forward', 'forward', 'forward']);
+    step(rushed, HOP_MS, ['forward']);
     assert.equal(rushed.phase, 'fail');
     assert.equal(rushed.failReason, 'pigeon');
 
@@ -95,7 +96,7 @@ describe('障碍', () => {
 
   it('松动瓦片站太久会滑下去，立刻离开就没事', () => {
     const state = createRun({ stage: 4 });
-    play(state, ['right', 'forward', 'right', 'forward']);
+    play(state, ['forward', 'forward', 'forward', 'forward', 'forward']);
     assert.equal(cellAt(state).kind, 'loose');
     step(state, LEVELS[4].slipMs + 80, []);
     assert.equal(state.phase, 'fail');
@@ -135,7 +136,7 @@ describe('段落', () => {
 
   it('掉下去从当前段重开', () => {
     const state = createRun({ stage: 4 });
-    play(state, ['right', 'forward', 'right', 'forward']);
+    play(state, ['forward', 'forward', 'forward', 'forward', 'forward']);
     step(state, LEVELS[4].slipMs + 80, []);
     assert.equal(state.phase, 'fail');
     restartStage(state);
@@ -171,5 +172,14 @@ describe('路线', () => {
       assert.ok(level.byKey.get(`${level.start.c},${level.start.r}`));
       assert.equal(level.byKey.get(`${level.goal.c},${level.goal.r}`).kind, 'goal');
     }
+    const first = new Set(LEVELS[0].cells.map((cell) => cell.kind));
+    assert.equal(first.has('line'), false);
+    assert.equal(first.has('pigeon'), false);
+    assert.equal(first.has('loose'), false);
+    assert.equal(LEVELS[0].solution.length, 4);
+    assert.ok(LEVELS[1].cells.some((cell) => cell.kind === 'line'));
+    assert.ok(LEVELS[1].cells.some((cell) => cell.kind === 'pigeon'));
+    assert.ok(LEVELS[9].slipMs < LEVELS[8].slipMs);
+    assert.ok(LEVELS[8].slipMs < LEVELS[4].slipMs);
   });
 });
