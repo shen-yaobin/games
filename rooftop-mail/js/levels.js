@@ -107,137 +107,202 @@ function makeLevel(spec) {
   };
 }
 
+const F = 'forward';
+
 export const LEVELS = [
   makeLevel({
     id: 1,
     name: '起步',
     map: `
-      . . 3go . .
-      . 2o 2b . .
-      . 2b 1o . .
-      1b 1o . . .
-      1sb . . . .
+      . . 3go .
+      . . 2b .
+      . . 2o 2c
+      . . 2b 2o
+      . . 2sb .
     `,
-    solution: ['forward', 'right', 'forward', 'right', 'forward', 'forward'],
+    solution: [F, F, F, F],
   }),
   makeLevel({
     id: 2,
-    name: '绕开烟囱',
+    name: '窄巷',
+    dirs: ['right'],
     map: `
-      . . 4go . .
-      . 3b 3o 3b .
-      . 2c 2b 2c .
-      2o 2b 2o . .
-      2sb . . . .
+      . . 3go .
+      . . 2b .
+      . . 2p .
+      . . 2b .
+      . . 2r .
+      . . 2o .
+      . . 2b .
+      . . 2o .
+      . . 2b .
+      . 2o 2b 2o
+      . 2b 2o 2b
+      . . 2sb .
     `,
-    solution: ['forward', 'right', 'right', 'forward', 'forward', 'forward'],
+    solution: [F, F, F, F, F, F, 800, F, F, 700, F, F, F],
   }),
   makeLevel({
     id: 3,
-    name: '晾衣绳',
+    name: '绳与烟囱',
     map: `
-      . . 3go .
-      . . 2r .
+      . . 4go .
+      . . 3b .
+      . . 3o .
+      . . 3b 3o
+      . . 4c 3r
+      . . 2b 2o
+      . . 2o .
       . . 2b .
-      . 2o 2b .
-      1sb 1o . .
+      . . 2o .
+      . 2b 2o 2b
+      . 2o 2b 2o
+      . . 2sb .
     `,
-    solution: ['right', 'forward', 'right', 'forward', 'forward', 'forward'],
+    solution: [F, F, F, F, F, F, 'right', 550, F, F, 'left', F, F, F],
   }),
   makeLevel({
     id: 4,
-    name: '鸽子',
+    name: '鸽子过路',
+    dirs: ['right', 'right'],
     map: `
-      . . 3go . .
-      . . 2b . .
-      . . 2o 2p .
-      . . 2b . .
-      . . 1sb . .
+      . . 3go .
+      . . 2b .
+      . . 2o .
+      . . 2p .
+      . . 2b .
+      . . 2o .
+      . . 2p .
+      . . 2b .
+      . . 2o .
+      . . 2b .
+      . . 2sb .
     `,
-    dirs: ['left'],
-    solution: ['forward', 1100, 'forward', 'forward', 'forward'],
+    solution: [F, F, F, 500, F, F, F, 700, F, F, F, F],
   }),
   makeLevel({
     id: 5,
-    name: '松动的瓦',
+    name: '松瓦窄路',
+    lines: [{ offset: 0, blockStart: 0.18, blockEnd: 0.82 }],
     map: `
-      . . 3go
-      . . 2l
-      . . 2l
-      . 2b 2o
-      1sb 1o .
+      . . 3go .
+      . . 2b .
+      . . 2r .
+      . . 2l .
+      . . 2l .
+      . . 2b .
+      . . 2o .
+      . . 2b .
+      . 2o 2b 2o
+      . . 2sb .
     `,
-    solution: ['right', 'forward', 'right', 'forward', 'forward', 'forward'],
+    solution: [F, F, F, F, 1300, F, F, F, F, F],
   }),
   makeLevel({
     id: 6,
-    name: '绳与烟囱',
+    name: '两道绳',
+    lines: [
+      { offset: 720, blockStart: 0.05, blockEnd: 0.72 },
+      { offset: 0 },
+    ],
     map: `
-      . . 4go . .
-      . 3b 3o . .
-      . 2c 2r . .
-      2o 2b 2o . .
-      2sb . . . .
+      . . 3go .
+      . . 2b .
+      . . 2o .
+      . . 2r .
+      . . 2b .
+      . . 2r .
+      . . 2o .
+      . . 2b .
+      . . 2o .
+      . . 2b .
+      . 2o 2b 2o
+      . 2b 2o 2b
+      . . 2sb .
     `,
-    solution: ['forward', 'right', 'right', 'forward', 'forward', 'forward'],
+    solution: [F, F, F, F, F, F, 700, F, F, 1700, F, F, F, F],
   }),
   makeLevel({
     id: 7,
-    name: '高屋顶',
+    name: '高低屋顶',
     map: `
-      . . 5go . .
-      . . 4b . .
-      . 3o 4b . .
-      . 2b 3c . .
-      1o 2b 5o . .
-      1sb . . . .
+      . . 6go
+      . . 5b
+      . . 5o
+      . . 4b
+      . 3o 4b
+      . 3b 5o
+      . 2o 4b
+      . 2b 4o
+      1o 1b 3o
+      1sb . .
     `,
-    solution: ['forward', 'right', 'forward', 'forward', 'right', 'forward', 'forward'],
+    solution: [F, 'right', F, F, F, F, 'right', F, F, F, F],
   }),
   makeLevel({
     id: 8,
-    name: '站不稳',
+    name: '绳与鸽子',
+    dirs: ['left'],
     map: `
       . . 3go .
-      . . 2l .
       . . 2b .
-      . . 2r .
-      . 2o 2b .
-      1sb 1b . .
+      . . 2o 2p
+      . . 2r 2b
+      . . . 2o
+      . . 2b 2o
+      . . 2o .
+      . . 2b .
+      . . 2o .
+      . 2b 2o 2b
+      . . 2sb .
     `,
-    solution: ['right', 'forward', 'right', 'forward', 'forward', 'forward', 'forward'],
+    solution: [F, F, F, F, F, 'right', F, F, 900, 'left', F, F, F],
   }),
   makeLevel({
     id: 9,
-    name: '鸽子绕路',
+    name: '松瓦与鸽子',
+    slipMs: 420,
+    dirs: ['right'],
     map: `
-      . . 4go . .
-      . . 3b . .
-      . . 3o . .
-      . 2c 2b 2p .
-      . . 2o . .
-      . . 2b . .
-      . . 1sb . .
+      . . 3go .
+      . . 2b .
+      . . 2o .
+      . . 2p .
+      . . 2l 2b
+      . . 2o 2b
+      . . 2b .
+      . . 2o .
+      . . 2b .
+      . 2o 2b 2o
+      . . 2sb .
     `,
-    dirs: ['left'],
-    solution: ['forward', 'forward', 1100, 'forward', 'forward', 'forward', 'forward'],
+    solution: [F, F, F, F, F, 'right', F, 500, 'left', F, F, F, F],
   }),
   makeLevel({
     id: 10,
     name: '夜路',
-    slipMs: 700,
+    slipMs: 300,
+    dirs: ['right'],
     map: `
-      . . 6go . .
-      . . 5b . .
-      . . 4l . .
-      . . 4r . .
-      . 3c 3b 3p .
-      . 3o 3b . .
-      2b 2o . . .
-      1sb . . . .
+      . . 4go .
+      . . 3b .
+      . . 3o .
+      . . 3l .
+      . . 3l .
+      . . 3b .
+      . . 3p .
+      . . 3o .
+      . . 3r .
+      . . 2b .
+      . . 2o .
+      . . 2b .
+      . . 2o .
+      . . 2b .
+      . 2o 2b 2o
+      . 2b 2o 2b
+      . . 2sb .
     `,
-    dirs: ['left'],
-    solution: ['forward', 'right', 'forward', 'right', 1100, 'forward', 400, 'forward', 'forward', 'forward', 'forward'],
+    solution: [F, F, F, F, F, F, F, 600, F, F, 700, F, F, F, F, F, F, F],
   }),
 ];
 
